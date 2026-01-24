@@ -15,7 +15,6 @@ export async function login(formData: FormData) {
     email: formData.get('email') as string,
     password: formData.get('password') as string,
   };
-console.log("123456", data)
   const { error } = await supabase.auth.signInWithPassword(data)
 
   if (error) {
@@ -35,7 +34,6 @@ export async function signup(formData: FormData) {
     email: formData.get('email') as string,
     password: formData.get('password') as string,
   };
-  console.log(data)
 
   const { error } = await supabase.auth.signUp(data);
 
